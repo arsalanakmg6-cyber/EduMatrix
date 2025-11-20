@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}{% if course %}Edit{% else %}Add{% endif %} Course - EduMatrix{% endblock %}
+
+{% block content %}
+<div class="admin-header">
+    <div class="container">
+        <h1>{% if course %}Edit Course{% else %}Add New Course{% endif %}</h1>
+        <p>{% if course %}Update course information{% else %}Create a new course{% endif %}</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="admin-form-container">
+        <form method="POST" action="{% if course %}{{ url_for('admin_update', course_id=course.id) }}{% else %}{{ url_for('admin_create') }}{% endif %}" class="admin-form">
+            <div class="form-group">
+                <label for="title">Course Title *</label>
+                <input type="text" id="title" name="title" value="{{ course.title if course }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description" name="description" rows="4">{{ course.description if course }}</textarea>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <input type="text" id="category" name="category" value="{{ course.category if course }}">
+                </div>
+
+                <div class="form-group">
+                    <label for="duration">Duration</label>
+                    <input type="text" id="duration" name="duration" value="{{ course.duration if course }}" placeholder="e.g., 40h 15m">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="price">Price ($) *</label>
+                    <input type="number" id="price" name="price" step="0.01" min="0" value="{{ "%.2f"|format(course.price) if course else '0.00' }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="original_price">Original Price ($)</label>
+                    <input type="number" id="original_price" name="original_price" step="0.01" min="0" value="{{ "%.2f"|format(course.original_price) if course else '0.00' }}">
+                </div>
+
+                <div class="form-group">
+                    <label for="rating">Rating (0-5)</label>
+                    <input type="number" id="rating" name="rating" step="0.1" min="0" max="5" value="{{ course.rating if course else '0.0' }}">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="image">Image URL</label>
+                <input type="url" id="image" name="image" value="{{ course.image if course }}" placeholder="https://example.com/image.jpg">
+                {% if course and course.image %}
+                <div class="image-preview">
+                    <img src="{{ course.image }}" alt="Preview" id="imagePreview">
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="form-actions">
+                <a href="{{ url_for('admin_list') }}" class="btn btn--secondary">Cancel</a>
+                <button type="submit" class="btn btn--primary">
+                    {% if course %}Update Course{% else %}Create Course{% endif %}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+{% endblock %}

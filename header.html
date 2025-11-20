@@ -1,0 +1,32 @@
+<header class="header">
+    <nav class="nav container">
+        <div class="nav__logo">
+            <i class="fas fa-graduation-cap"></i>
+            <span>EduMatrix</span>
+        </div>
+        
+        <ul class="nav__menu">
+            <li><a href="{{ url_for('index') }}">Home</a></li>
+            <li><a href="#courses">Courses</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        
+        <div class="nav__buttons">
+            <a href="{{ url_for('admin_list') }}" class="btn btn--secondary">Admin</a>
+            <a href="#courses" class="btn btn--primary">Browse Courses</a>
+        </div>
+        
+        <div class="nav__toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+</header>
+
+<div class="marquee">
+    <div class="marquee__content">
+        <span>🚀 Limited Time Offer: Get 50% off on all courses! Use code: LEARN50</span>
+        <span>🎯 New Data Science course just launched! Enroll now</span>
+        <span>⭐ Student Success: 95% of our students land jobs within 6 months</span>
+    </div>
+</div>

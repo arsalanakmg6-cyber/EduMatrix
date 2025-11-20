@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container hero__content">
+        <div class="hero__text">
+            <h1 class="hero__title">Learn Without Limits</h1>
+            <p class="hero__subtitle">Advance your career with industry-relevant courses taught by expert instructors. Start your learning journey today.</p>
+            <div class="hero__buttons">
+                <a href="#courses" class="btn btn--primary btn--large">Explore Courses</a>
+                <a href="#about" class="btn btn--secondary btn--large">Learn More</a>
+            </div>
+        </div>
+        <div class="hero__image">
+            <img src="https://images.unsplash.com/photo-1536859355448-76f92ebdc33d?q=80&w=1169&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Online Learning" onerror="this.src='https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600'">
+        </div>
+    </div>
+</section>
+
+<!-- Courses Section -->
+<section class="courses" id="courses">
+    <div class="container">
+        <h2 class="section__title">Featured Courses</h2>
+        <p class="section__subtitle">Discover our most popular courses designed to boost your skills</p>
+        
+        {% if courses %}
+        <div class="courses__slider swiper">
+            <div class="swiper-wrapper">
+                {% for course in courses %}
+                <div class="course-card swiper-slide">
+                    <div class="course-card__image">
+                        <img src="{{ course.image or 'https://images.unsplash.com/photo-1501504905252-473c47e087f8?w=400' }}" alt="{{ course.title }}" loading="lazy">
+                        <div class="course-card__category">{{ course.category }}</div>
+                    </div>
+                    <div class="course-card__content">
+                        <h3 class="course-card__title">{{ course.title }}</h3>
+                        <p class="course-card__description">{{ course.description[:100] }}...</p>
+                        
+                        <div class="course-card__meta">
+                            <div class="course-card__rating">
+                                {% for i in range(5) %}
+                                    {% if i < course.rating|int %}
+                                        <i class="fas fa-star"></i>
+                                    {% elif i < course.rating %}
+                                        <i class="fas fa-star-half-alt"></i>
+                                    {% else %}
+                                        <i class="far fa-star"></i>
+                                    {% endif %}
+                                {% endfor %}
+                                <span>({{ course.rating }})</span>
+                            </div>
+                            <div class="course-card__duration">
+                                <i class="far fa-clock"></i>
+                                {{ course.duration }}
+                            </div>
+                        </div>
+                        
+                        <div class="course-card__price">
+                            {% if course.price < course.original_price %}
+                                <span class="course-card__price-current">${{ "%.2f"|format(course.price) }}</span>
+                                <span class="course-card__price-original">${{ "%.2f"|format(course.original_price) }}</span>
+                            {% else %}
+                                <span class="course-card__price-current">${{ "%.2f"|format(course.price) }}</span>
+                            {% endif %}
+                        </div>
+                        
+                        <button class="btn btn--primary btn--full">View Course</button>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <i class="fas fa-book-open empty-state__icon"></i>
+            <h3>No Courses Available</h3>
+            <p>There are no courses to display at the moment.</p>
+            <a href="{{ url_for('admin_list') }}" class="btn btn--primary">Add Your First Course</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="about" id="about">
+    <div class="container">
+        <div class="about__content">
+            <div class="about__image">
+                <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8bGVhcm5pbmclMjBtYW5hZ2VtZW50JTIwc3lzdGVtfGVufDB8fDB8fHww" alt="About EduMatrix" onerror="this.src='https://images.unsplash.com/photo-1524178239883-154a66dd87fe?w=600'">
+            </div>
+            <div class="about__text">
+                <h2 class="section__title">About EduMatrix</h2>
+                <p>EduMatrix is a revolutionary learning platform dedicated to providing high-quality education to learners worldwide. Our mission is to make professional education accessible, affordable, and effective.</p>
+                <p>With expert instructors, hands-on projects, and a supportive community, we help you gain the skills needed to succeed in today's competitive job market.</p>
+                <div class="about__stats">
+                    <div class="stat">
+                        <span class="stat__number">10K+</span>
+                        <span class="stat__label">Students</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat__number">200+</span>
+                        <span class="stat__label">Courses</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat__number">50+</span>
+                        <span class="stat__label">Instructors</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
